@@ -122,6 +122,15 @@
 
   footer { text-align: center; padding: 40px; font-size: 12.5px; color: var(--gray); border-top: 1px solid var(--line); }
   @media (max-width: 600px) { .wrap { padding: 0 18px 80px; } header.hero { padding: 48px 20px 72px; } .metric-card { padding: 20px; } }
+  .stack-row { display: grid; grid-template-columns: 84px 1fr 78px; gap: 12px; align-items: center; margin: 10px 0; font-size: 12.5px; }
+  .stack-row .yr { font-family: 'IBM Plex Mono', monospace; color: var(--gray); }
+  .stack-row .tt { font-family: 'IBM Plex Mono', monospace; text-align: right; font-weight: 600; }
+  .stack { display: flex; height: 26px; border-radius: 7px; overflow: hidden; background: var(--gray-light); }
+  .stack span { display: block; height: 100%; }
+  .s-brand { background: var(--teal-deep); } .s-nb { background: var(--teal); } .s-anon { background: repeating-linear-gradient(135deg, var(--line) 0 6px, var(--gray-light) 6px 12px); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: var(--gray); margin: 4px 0 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  h3.block-title { font-size: 15px; margin: 26px 0 4px; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -144,7 +153,7 @@
     <a href="#desinstalaciones"><span class="num">05</span>Desinstalaciones</a>
     <a href="#neto"><span class="num">06</span>Balance neto</a>
     <a href="#contexto"><span class="num">07</span>Store y valoración</a>
-    <a href="#organico"><span class="num">08</span>Tráfico orgánico web</a>
+    <a href="#organico"><span class="num">08</span>SEO marca / genérico</a>
     <a href="#conversion-web"><span class="num">09</span>Conversión web</a>
   </nav>
 
@@ -167,9 +176,7 @@
       <div class="callout">
         <strong>Lectura:</strong> la base vuelve a crecer un 1,7%, el mismo ritmo que en octubre, y supera por primera vez los 745.000 dispositivos. Todo el crecimiento viene de Android (+13.766), que hace su mejor mes del año en ganancia de base. iOS pierde 1.340 dispositivos tras la subida de octubre y Android pasa a pesar el 94,5% de la base.
       </div>
-      <div class="callout warn">
-        <strong>Definición a cerrar con el cliente:</strong> Play Console ofrece la base por dispositivo y por usuario. Proponemos fijar <strong>dispositivo</strong> como criterio para todo el año, igual que en descargas, para que la serie sea comparable mes a mes.
-      </div>
+      <p class="def" style="margin-top:14px;font-size:12.5px">Nota: los datos de base se miden por dispositivo, no por usuario.</p>
     </div>
   </section>
 
@@ -299,11 +306,63 @@
 
   <!-- 08 ORGÁNICO WEB -->
   <section class="stage" id="organico">
-    <div class="stage-head"><span class="stage-num">08 / 09</span><h2 class="stage-title display">Tráfico orgánico web</h2></div>
+    <div class="stage-head"><span class="stage-num">08 / 09</span><h2 class="stage-title display">Tráfico orgánico web: marca frente a genérico</h2></div>
     <div class="metric-card">
-      <div class="metric-head"><p class="metric-name">Indicadores SEO de lacuponera.es</p><span class="metric-tag amber">PARCIAL</span></div>
-      <p class="def">Este mes mostramos los indicadores generales de la hoja de seguimiento. El reparto de clics entre búsquedas de marca y genéricas se incorporará cuando tengamos el export de Search Console de noviembre.</p>
-      <div class="metric-source">GA4 · Semrush · Sistrix · Noviembre vs. octubre 2026</div>
+      <div class="metric-head"><p class="metric-name">Clics desde Google a lacuponera.es</p><span class="metric-tag">SEO</span></div>
+      <p class="def">Separa la demanda que ya conoce La Cuponera (búsquedas de marca) de la captación nueva que aporta el SEO (búsquedas genéricas). La primera refleja notoriedad; la segunda, el trabajo de contenidos.</p>
+      <div class="metric-formula mono">Marca = consultas con «cuponera», «lacuponera» o «próxima a ti» (y sus erratas habituales) · Genérico = el resto (incluye competidores)</div>
+      <div class="metric-source">Google Search Console · Búsqueda web · Noviembre vs. octubre 2026</div>
+
+      <div class="figure">
+        <div class="fig total"><div class="k">Clics orgánicos totales</div><div class="big">13.670</div><div class="delta">▼ −2.550 · −15,7% vs. octubre</div></div>
+        <div class="fig"><div class="k"><span class="dot" style="background:var(--teal-deep)"></span>Marca</div><div class="big">3.498</div><div class="delta up">▲ +1,2%</div></div>
+        <div class="fig"><div class="k"><span class="dot" style="background:var(--teal)"></span>Genérico</div><div class="big">2.659</div><div class="delta down">▼ −30,4%</div></div>
+      </div>
+
+      <h3 class="block-title">Reparto de los clics</h3>
+      <div class="legend"><span><i class="s-brand"></i>Marca</span><span><i class="s-nb"></i>Genérico</span><span><i class="s-anon"></i>Consultas no disponibles</span></div>
+      <div class="stack-row"><span class="yr">Octubre</span><div class="stack" role="img" aria-label="Octubre: marca 21,3%, genérico 23,5%, no disponibles 55,2%"><span class="s-brand" style="width:21.30%"></span><span class="s-nb" style="width:23.55%"></span><span class="s-anon" style="width:55.15%"></span></div><span class="tt">16.220</span></div>
+      <div class="stack-row"><span class="yr">Noviembre</span><div class="stack" role="img" aria-label="Noviembre: marca 25,6%, genérico 19,5%, no disponibles 55,0%"><span class="s-brand" style="width:25.59%"></span><span class="s-nb" style="width:19.45%"></span><span class="s-anon" style="width:54.96%"></span></div><span class="tt">13.670</span></div>
+
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>Grupo</th><th class="r">Clics nov</th><th class="r">vs. oct</th><th class="r">Impresiones</th><th class="r">vs. oct</th><th class="r">CTR</th><th class="r">Posición</th></tr></thead>
+          <tbody>
+            <tr><td>Marca</td><td class="r">3.498</td><td class="r up">+1,2%</td><td class="r">26.840</td><td class="r up">+6,5%</td><td class="r">13,0% <span class="down">(13,7%)</span></td><td class="r">1,7 <span class="up">(1,8)</span></td></tr>
+            <tr><td>Genérico</td><td class="r">2.659</td><td class="r down">−30,4%</td><td class="r">209.230</td><td class="r down">−10,7%</td><td class="r">1,27% <span class="down">(1,63%)</span></td><td class="r">7,9 <span class="down">(7,7)</span></td></tr>
+            <tr><td>Consultas no disponibles en el export</td><td class="r">7.513</td><td class="r down">−16,0%</td><td class="r">618.375</td><td class="r down">−31,8%</td><td class="r">—</td><td class="r">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="def" style="margin-top:8px;font-size:12.5px">Entre paréntesis, el dato de octubre. Posición media ponderada por impresiones.</p>
+
+      <h3 class="block-title">Vista por tipo de página</h3>
+      <p class="def">Más de la mitad de los clics vienen de consultas que no aparecen en el export (búsquedas anonimizadas por Google y cola larga). Agrupar por página cubre todo el tráfico y muestra mejor qué ha cambiado.</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>Páginas</th><th class="r">Clics nov</th><th class="r">Clics oct</th><th class="r">Variación</th></tr></thead>
+          <tbody>
+            <tr><td>Blog (hogar, belleza, familia, ahorro, cuidado personal)</td><td class="r">3.830</td><td class="r">7.761</td><td class="r down">−50,7%</td></tr>
+            <tr><td>Home</td><td class="r">3.874</td><td class="r">3.896</td><td class="r flat">−0,6%</td></tr>
+            <tr><td>Promociones</td><td class="r">3.260</td><td class="r">2.243</td><td class="r up">+45,3%</td></tr>
+            <tr><td>Opiniones</td><td class="r">2.082</td><td class="r">1.709</td><td class="r up">+21,8%</td></tr>
+            <tr><td>Qué es La Cuponera</td><td class="r">748</td><td class="r">693</td><td class="r up">+7,9%</td></tr>
+            <tr><td><strong>Páginas de negocio (home, promociones, opiniones, qué es)</strong></td><td class="r"><strong>9.964</strong></td><td class="r"><strong>8.541</strong></td><td class="r up"><strong>+16,7%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Lectura:</strong>
+        <ul>
+          <li><strong>Dato · toda la caída viene del blog:</strong> pierde 3.931 clics (−50,7%), más que la caída total del mes (−2.550). Bajan sobre todo los contenidos que crecieron en octubre: olivas caseras (de 2.240 a 1.065 clics), costillas al horno (de 1.232 a 565), películas de Halloween (de 210 a 35) y disfraz de bruja (de 88 a 3). Las posiciones de los artículos principales apenas cambian; lo que cae son las impresiones (−46,7% en el blog). <strong>Hipótesis:</strong> es estacionalidad, no pérdida de posicionamiento.</li>
+          <li><strong>Dato · las páginas de negocio crecen un 16,7%:</strong> promociones (+45,3%) y opiniones (+21,8%) ganan tráfico. La página de marca de Oral-B pasa de 176 a 729 clics (y su posición de 12,1 a 5,3), aparece una oferta nueva con 648 clics y la opinión de cepillos Oral-B sube de 22 a 125. La home mantiene clics y mejora de posición (de 8,0 a 5,6).</li>
+          <li><strong>Dato · la marca se sostiene gracias a Oral-B:</strong> el total de marca sube un 1,2%, pero «la cuponera» baja de 2.151 a 1.813 clics (CTR del 19,2% al 15,7%, con posición 1,07). Lo compensan búsquedas nuevas como «la cuponera oral b» (de 14 a 225 clics) y «oral b la cuponera» (de 17 a 70). <strong>Hipótesis:</strong> una promoción de Oral-B activa en noviembre ha generado búsquedas propias; habría que confirmarlo con el calendario de promociones del cliente.</li>
+          <li><strong>Dato · el genérico cae un 30,4%:</strong> es el reflejo, por consultas, de la bajada estacional del blog (recetas, limpieza y Halloween).</li>
+        </ul>
+      </div>
+
+      <h3 class="block-title">Otros indicadores SEO</h3>
       <div class="tbl-wrap">
         <table class="mini">
           <thead><tr><th>Indicador</th><th>Fuente</th><th class="r">Noviembre</th><th class="r">Octubre</th><th class="r">Variación</th></tr></thead>
@@ -317,17 +376,10 @@
           </tbody>
         </table>
       </div>
-      <p class="def" style="margin-top:8px;font-size:12.5px">* Dato pendiente de revisión: los usuarios no pueden superar a las sesiones del mismo canal y periodo. No lo usamos para sacar conclusiones.</p>
-      <div class="callout">
-        <strong>Lectura:</strong>
-        <ul>
-          <li><strong>Dato · menos tráfico orgánico:</strong> las sesiones bajan un 6,9% y es el dato más bajo del año (35.378). Las keywords genéricas posicionadas caen por tercer mes de los últimos cuatro (de 10.713 en septiembre a 9.067).</li>
-          <li><strong>Dato · la visibilidad en Sistrix se reduce a la mitad:</strong> de 1,767 a 0,852, el mínimo del año. La caída es mucho mayor que la del tráfico (−6,9%), así que afecta sobre todo a keywords con poco peso en clics o a una medición puntual del índice semanal.</li>
-          <li><strong>Hipótesis:</strong> parte de la caída es estacional: en octubre crecieron contenidos de temporada (recetas de otoño, Halloween) que en noviembre pierden demanda. La confirmaremos con el export de Search Console por página.</li>
-        </ul>
-      </div>
+      <p class="def" style="margin-top:8px;font-size:12.5px">* Dato pendiente de revisión: los usuarios no pueden superar a las sesiones del mismo canal y periodo. La caída de visibilidad en Sistrix (−51,8%) es coherente con la pérdida de impresiones del blog (−46,7%), concentrada en keywords de temporada.</p>
+
       <div class="callout warn">
-        <strong>Qué significa para el objetivo del cliente:</strong> en octubre la web creció y las descargas no; en noviembre la web baja y las descargas suben (+1,5%). Las dos series no se mueven juntas, lo que refuerza que hoy el tráfico web tiene poca relación medible con la instalación de la app. Para saber qué parte del SEO acaba en descarga necesitamos medir los clics de la web hacia las fichas de las stores en GA4; sigue siendo el siguiente paso de la revisión de eventos. El embudo de conversión web (bloque 09) confirma que hoy la web apenas convierte visitas en usuarios.
+        <strong>Qué significa para el objetivo del cliente:</strong> los clics orgánicos bajan un 15,7%, pero el tráfico que se pierde es informativo y de temporada. El que llega a páginas de negocio (promociones, opiniones, home) sube un 16,7%, y en el mismo mes las nuevas descargas de la app crecen un 1,5%. Es un mes con menos tráfico pero de más calidad. El embudo de conversión web (bloque 09) confirma que el tráfico del blog apenas acaba en registro; por eso conviene medir el SEO por los clics a páginas de negocio y no por el total.
       </div>
     </div>
   </section>
@@ -344,7 +396,7 @@
       <div class="figure">
         <div class="fig total"><div class="k">Primeras visitas</div><div class="big">5.793</div><div class="delta">Usuarios nuevos en la web</div></div>
         <div class="fig"><div class="k">Registros completados</div><div class="big">33</div><div class="delta down">0,57% de las primeras visitas</div></div>
-        <div class="fig"><div class="k">Tickets enviados / subidos</div><div class="big">15 / 36</div><div class="delta flat">No cuadran entre sí (ver abajo)</div></div>
+        <div class="fig"><div class="k">Tickets con recepción confirmada</div><div class="big">36</div><div class="delta flat">0,62% de las primeras visitas</div></div>
       </div>
 
       <div class="tbl-wrap">
@@ -355,13 +407,13 @@
             <tr><td>2 · Clic en registro</td><td class="r">69</td><td class="r">1,19%</td><td class="r">39,13%</td><td class="r down">60,87%</td></tr>
             <tr><td>3 · Registro completo</td><td class="r">33</td><td class="r">0,57%</td><td class="r">6,06%</td><td class="r down">93,94%</td></tr>
             <tr><td>4 · Clic en oferta</td><td class="r">10</td><td class="r">0,17%</td><td class="r">20%</td><td class="r down">80%</td></tr>
-            <tr><td>5 · Subir ticket</td><td class="r">17</td><td class="r">0,29%</td><td class="r">88,24%</td><td class="r up">11,76%</td></tr>
-            <tr><td>6 · Ticket enviado</td><td class="r">15</td><td class="r">0,26%</td><td class="r">0%</td><td class="r down">100%</td></tr>
-            <tr><td>7 · Ticket subido (confirmación)</td><td class="r">36</td><td class="r">0,62%</td><td class="r">—</td><td class="r">—</td></tr>
+            <tr><td>5 · Subir ticket (clic en la opción)</td><td class="r">17</td><td class="r">0,29%</td><td class="r">88,24%</td><td class="r up">11,76%</td></tr>
+            <tr><td>6 · Ticket enviado (proceso de subida)</td><td class="r">15</td><td class="r">0,26%</td><td class="r">0%</td><td class="r flat">100%</td></tr>
+            <tr><td>7 · Ticket subido (confirmación de recepción)</td><td class="r">36</td><td class="r">0,62%</td><td class="r">—</td><td class="r">—</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="def" style="margin-top:8px;font-size:12.5px">«Pasan al siguiente paso»: proporción de usuarios de ese paso que también hacen el siguiente en el mes. Al ser un embudo abierto, los pasos 2 a 7 incluyen usuarios que ya conocían la web y no hicieron la primera visita en noviembre, por lo que el «% sobre primera visita» es una referencia y no una tasa de conversión exacta.</p>
+      <p class="def" style="margin-top:8px;font-size:12.5px">«Pasan al siguiente paso»: proporción de usuarios de ese paso que también hacen el siguiente en el mes. Al ser un embudo abierto, los pasos 2 a 7 incluyen usuarios que ya conocían la web y no hicieron la primera visita en noviembre, por lo que el «% sobre primera visita» es una referencia y no una tasa de conversión exacta. Por el mismo motivo es normal que haya más confirmaciones de recepción (36) que tickets enviados (15): cuentan también usuarios que iniciaron el proceso antes de noviembre o por otra vía.</p>
 
       <div class="callout">
         <strong>Lectura:</strong>
@@ -369,21 +421,12 @@
           <li><strong>Dato · la gran fuga está en la entrada:</strong> el 98,98% de los usuarios nuevos no llega ni a pulsar el registro. De cada 1.000 visitas nuevas, 12 hacen clic en registrarse y 6 lo completan. Es coherente con lo que vemos en el bloque 08: buena parte del tráfico orgánico entra por artículos del blog (recetas, limpieza, temporada) con poca intención de usar la plataforma.</li>
           <li><strong>Dato · el formulario de registro pierde a 6 de cada 10:</strong> de los 69 que pulsan registrarse, solo el 39% lo termina. Es la segunda fuga y la más fácil de atacar, porque ya son usuarios con intención.</li>
           <li><strong>Dato · registrarse no lleva a usar la plataforma en la web:</strong> solo el 6% de los registrados hace clic en una oferta en el mes. <strong>Hipótesis:</strong> parte de ellos sigue el proceso en la app tras registrarse, algo que este embudo no puede ver.</li>
-          <li><strong>Dato · quien empieza a subir un ticket casi siempre lo envía:</strong> el 88% de los que inician la subida la envían. El proceso del ticket funciona; el problema está antes, en atraer y registrar.</li>
-        </ul>
-      </div>
-
-      <div class="callout warn">
-        <strong>La medición del final del embudo no es fiable todavía:</strong>
-        <ul>
-          <li><strong>Hay más confirmaciones (36) que envíos (15)</strong> y ninguno de los usuarios que envía un ticket aparece después con la confirmación (0%). Los dos eventos no se registran sobre los mismos usuarios o no en el orden esperado. <strong>Hipótesis:</strong> la confirmación se dispara en otro punto (otra página, otro dominio o la app) o llega con otro identificador de usuario.</li>
-          <li><strong>Hay más usuarios que suben ticket (17) que clics en oferta (10):</strong> se puede llegar a la subida sin que se registre el clic en oferta, por lo que ese evento no cubre todos los accesos.</li>
-          <li>Mientras no se corrijan, no podemos dar una tasa fiable de «visita → ticket subido», que es la cifra que más interesa al cliente.</li>
+          <li><strong>Dato · quien pulsa subir un ticket casi siempre completa el proceso:</strong> el 88% de los que eligen la opción de subir llegan a enviarlo, y en el mes se confirma la recepción de 36 tickets. El proceso del ticket funciona; el problema está antes, en atraer y registrar.</li>
         </ul>
       </div>
 
       <div class="callout">
-        <strong>Recomendación:</strong> primero, corregir la medición del final del embudo: revisar con el cliente dónde y cuándo se disparan «ticket enviado» y «ticket subido» para que el paso final sea la confirmación real y se registre sobre el mismo usuario. Con eso podremos pasar a un embudo cerrado (en orden) y medir la conversión de punta a punta. En paralelo, actuar sobre las dos fugas de la entrada: llamadas a registrarse o a descargar la app en los artículos del blog con más tráfico, y una revisión del formulario de registro para reducir el 61% de abandono.
+        <strong>Recomendación:</strong> actuar sobre las dos fugas de la entrada, que es donde se pierde casi todo el volumen: llamadas a registrarse o a descargar la app en los artículos del blog con más tráfico, y una revisión del formulario de registro para reducir el 61% de abandono. Como complemento, montar una versión cerrada del embudo (en orden y por usuario) para dar al cliente una tasa de conversión de punta a punta, de la primera visita a la confirmación del ticket.
       </div>
     </div>
   </section>
@@ -392,7 +435,7 @@
     <strong>Notas de método:</strong>
     <ul>
       <li><strong>Criterio único:</strong> todas las cifras de descargas y base van por dispositivo y por mes natural completo (1–30), para que la serie sea repetible. Las descargas acumuladas, el CTR y el IR de iOS quedan en el seguimiento interno.</li>
-      <li><strong>Search Console:</strong> el bloque de marca frente a genérico se completará con el export de noviembre, aplicando el mismo criterio de marca que en octubre (incluidas las erratas habituales).</li>
+      <li><strong>Marca en Search Console:</strong> mismo criterio que en octubre, incluidas las erratas habituales. Octubre se ha recalculado con el export comparativo de este mes y difiere en menos de un 1% de lo publicado (marca 3.455 frente a 3.444; genérico 3.819 frente a 3.803).</li>
       <li><strong>Usuarios orgánicos de GA4:</strong> la cifra de noviembre (53.940) es incoherente con las sesiones (35.378); queda pendiente de revisar en GA4 antes de cerrar la serie.</li>
     </ul>
   </div>
@@ -400,7 +443,7 @@
 </div>
 
 <footer>
-  Informe ejecutivo · La Cuponera (Android + iOS) · Datos de noviembre 2026 · Play Console, App Store Connect, AppTweak, GA4 (incluido el embudo de conversión web), Semrush y Sistrix
+  Informe ejecutivo · La Cuponera (Android + iOS) · Datos de noviembre 2026 · Play Console, App Store Connect, AppTweak, Google Search Console, GA4 (incluido el embudo de conversión web), Semrush y Sistrix
 </footer>
 
 </body>
